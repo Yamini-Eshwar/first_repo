@@ -1,0 +1,34 @@
+import streamlit as st
+import pandas as pd
+from data_extract import extract
+# Title
+st.title("Financial Data Extractor")
+
+# Input box
+paragraph = st.text_area(
+    "Enter a paragraph:",
+    height=200
+)
+
+# Extract button
+if st.button("Extract"):
+    if paragraph.strip():
+        result = extract(paragraph)
+
+        df = pd.DataFrame([
+            {
+                "Measure": "Revenue",
+                "Estimated": result.get("revenue_expected", ""),
+                "Actual": result.get("revenue_actual", "")
+            },
+            {
+                "Measure": "EPS",
+                "Estimated": result.get("eps_expected", ""),
+                "Actual": result.get("eps_actual", "")
+            }
+        ])
+
+        st.subheader("Extracted Financial Data")
+        st.table(df)
+    else:
+        st.warning("Please enter a paragraph.")
